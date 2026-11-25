@@ -20,6 +20,7 @@ dependencies:
   - b13/ai-bots-love-markdown
   - dkd/copy-page-markdown
   - cms-provenance/provenance-demo-site
+  - dkd/c2pa-reader-badge
 routeEnhancers:
   # The Markdown version of a page (b13/ai-bots-love-markdown) at /<page>.md,
   # the start page at /index.md.

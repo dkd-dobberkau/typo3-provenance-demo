@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "07a77584b291903c86fb64a54d3907b8",
+    "content-hash": "cf545190298b602aedae2f9314667f05",
     "packages": [
         {
             "name": "b13/ai-bots-love-markdown",
@@ -891,6 +891,58 @@
             ],
             "description": "Frontend widget that lets visitors copy any TYPO3 page as Markdown for LLMs. Builds on b13/ai-bots-love-markdown for the Markdown endpoint.",
             "time": "2026-11-14T12:08:52+00:00"
+        },
+        {
+            "name": "dkd/c2pa-reader",
+            "version": "0.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dkd-dobberkau/c2pa-reader.git",
+                "reference": "ab4fce05cd00d7a0df7b9cac0e16366d59de87e0"
+            },
+            "require": {
+                "php": "^8.3",
+                "provemark/c2pa-verifier": "^0.11",
+                "typo3/cms-core": "^14.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^12.1",
+                "typo3/testing-framework": "^9.7"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "c2pa_reader",
+                    "web-dir": ".Build/public"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dkd\\C2paReader\\": "Classes/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Dkd\\C2paReader\\Tests\\": "Tests/"
+                }
+            },
+            "scripts": {
+                "test:unit": [
+                    "phpunit -c Build/phpunit/UnitTests.xml"
+                ],
+                "test:functional": [
+                    "phpunit -c Build/phpunit/FunctionalTests.xml"
+                ],
+                "test": [
+                    "@test:unit",
+                    "@test:functional"
+                ]
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Reads and verifies C2PA Content Credentials on upload to the TYPO3 file list (FAL) and stores the result in sys_file_metadata.",
+            "time": "2026-11-25T11:33:45+00:00"
         },
         {
             "name": "doctrine/dbal",
@@ -2233,6 +2285,72 @@
             },
             "time": "2026-10-30T19:36:28+00:00",
             "published-time": "2026-10-30T19:37:11+00:00"
+        },
+        {
+            "name": "provemark/c2pa-verifier",
+            "version": "v0.11.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/provemark/c2pa-verifier.git",
+                "reference": "193a046b052400d16b0e3b1a7de0394e4c92d876"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/provemark/c2pa-verifier/zipball/193a046b052400d16b0e3b1a7de0394e4c92d876",
+                "reference": "193a046b052400d16b0e3b1a7de0394e4c92d876",
+                "shasum": ""
+            },
+            "require": {
+                "ext-mbstring": "*",
+                "ext-openssl": "*",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "deptrac/deptrac": "^4.7",
+                "ext-phar": "*",
+                "laravel/pint": "^1.32",
+                "opis/json-schema": "^2.6",
+                "pestphp/pest": "^4.0",
+                "phpstan/phpstan": "^2.2",
+                "provemark/content-credentials": "^0.15"
+            },
+            "suggest": {
+                "ext-sodium": "EdDSA (Ed25519) claim signatures: required on PHP 8.3, where ext-openssl cannot verify Ed25519; optional on PHP 8.4+ (SPEC-009 AC8, measured on CI 2026-09-21)"
+            },
+            "bin": [
+                "bin/c2pa-verify"
+            ],
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Provemark\\C2paVerifier\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Maurice van Loon"
+                }
+            ],
+            "description": "Verifier for C2PA Content Credentials in pure PHP: JPEG, PNG, GIF, WebP, ISOBMFF (MP4, MOV, AVIF, HEIC), WAV, AVI, MP3 and FLAC, and plain text when turned on, with c2patool's verdict. Read and verify only; no signing, no keys, no network.",
+            "keywords": [
+                "COSE",
+                "c2pa",
+                "cbor",
+                "content-credentials",
+                "jumbf",
+                "provenance",
+                "verifier"
+            ],
+            "support": {
+                "issues": "https://github.com/provemark/c2pa-verifier/issues",
+                "source": "https://github.com/provemark/c2pa-verifier/tree/v0.11.5"
+            },
+            "time": "2026-11-23T07:32:09+00:00",
+            "published-time": "2026-11-23T07:36:10+00:00"
         },
         {
             "name": "psr/cache",

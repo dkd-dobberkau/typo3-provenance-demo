@@ -32,6 +32,9 @@ $typo3 cache:flush
 $typo3 extension:setup
 $typo3 provenance-demo:import
 $typo3 provenance-demo:editor
+# An image with C2PA Content Credentials (EXT:c2pa_reader), then check every image not checked yet.
+$typo3 provenance-demo:image-credentials
+$typo3 c2pa:scan
 
 if ! $typo3 provenance:keys:list | grep -q active; then
     $typo3 provenance:keys:generate

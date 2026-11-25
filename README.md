@@ -137,6 +137,7 @@ the current commit) or `Build/deploy-mittwald.sh <tag>`.
 | `provenance_audit` | [typo3-provenance-audit](https://github.com/dkd-dobberkau/typo3-provenance-audit) |
 | `provenance_facts` | [typo3-provenance-facts](https://github.com/dkd-dobberkau/typo3-provenance-facts) |
 | `provenance_wikidata` | [typo3-provenance-wikidata](https://github.com/dkd-dobberkau/typo3-provenance-wikidata) (editorial aid, optional) |
+| `c2pa_reader` | [c2pa-reader](https://github.com/dkd-dobberkau/c2pa-reader): checks C2PA Content Credentials of uploaded images and shows an AI notice in the frontend |
 
 ## Links
 

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `dkd/c2pa-reader` 0.1.1: images are checked for C2PA Content Credentials on
+  upload, and the site set `dkd/c2pa-reader-badge` shows an AI notice under
+  AI-generated images. `provenance-demo:image-credentials` adds an example
+  (an image made with ChatGPT) to *The Biography of an Object*; the setup runs
+  it on every start, so it also reaches the existing database of the public
+  demo.
 - DDEV project that installs itself on the first `ddev start`: TYPO3 14, the
   four provenance extensions, demo content, a site key and provenance records.
 - Site package `provenance_demo_site`: page template in the look of
