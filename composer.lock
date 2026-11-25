@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cf545190298b602aedae2f9314667f05",
+    "content-hash": "30fa52e7ce130a92cff98da957b26087",
     "packages": [
         {
             "name": "b13/ai-bots-love-markdown",
@@ -894,11 +894,11 @@
         },
         {
             "name": "dkd/c2pa-reader",
-            "version": "0.1.1",
+            "version": "0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dkd-dobberkau/c2pa-reader.git",
-                "reference": "ab4fce05cd00d7a0df7b9cac0e16366d59de87e0"
+                "reference": "e548348575eb589ca351e82f8ad167803b5fcdfe"
             },
             "require": {
                 "php": "^8.3",
@@ -942,7 +942,7 @@
                 "GPL-2.0-or-later"
             ],
             "description": "Reads and verifies C2PA Content Credentials on upload to the TYPO3 file list (FAL) and stores the result in sys_file_metadata.",
-            "time": "2026-11-25T11:33:45+00:00"
+            "time": "2026-11-25T13:03:09+00:00"
         },
         {
             "name": "doctrine/dbal",

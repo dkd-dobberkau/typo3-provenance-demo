@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `dkd/c2pa-reader` 0.2: the setup fetches the C2PA trust lists on every start
+  (`c2pa:trust:update`; without network the demo starts anyway) and checks all files
+  again, so the example image shows as signed by a signer on the C2PA trust list.
 - `dkd/c2pa-reader` 0.1.1: images are checked for C2PA Content Credentials on
   upload, and the site set `dkd/c2pa-reader-badge` shows an AI notice under
   AI-generated images. `provenance-demo:image-credentials` adds an example

@@ -32,9 +32,12 @@ $typo3 cache:flush
 $typo3 extension:setup
 $typo3 provenance-demo:import
 $typo3 provenance-demo:editor
-# An image with C2PA Content Credentials (EXT:c2pa_reader), then check every image not checked yet.
+# An image with C2PA Content Credentials (EXT:c2pa_reader). The C2PA trust lists are fetched
+# on every start, so a new container has current ones; without network the demo still starts
+# and the files are checked without trust. Then check every file again against the lists.
 $typo3 provenance-demo:image-credentials
-$typo3 c2pa:scan
+$typo3 c2pa:trust:update || echo "WARNING: C2PA trust lists not updated; checking without them"
+$typo3 c2pa:scan --force
 
 if ! $typo3 provenance:keys:list | grep -q active; then
     $typo3 provenance:keys:generate
