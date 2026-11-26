@@ -13,7 +13,7 @@
         "cms-provenance/provenance-signing": "@dev",
         "cms-provenance/provenance-wikidata": "@dev",
         "dkd-dobberkau/copy-page-markdown": "@dev",
-        "dkd/c2pa-reader": "^0.2",
+        "dkd/c2pa-reader": "^0.3",
         "typo3/cms-backend": "^14.3",
         "typo3/cms-core": "^14.3",
         "typo3/cms-filelist": "^14.3",

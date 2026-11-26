@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `dkd/c2pa-reader` 0.3: invalid Content Credentials are explained in the backend
+  (reason in the metadata form, warning after an upload); backend labels in German.
 - `dkd/c2pa-reader` 0.2: the setup fetches the C2PA trust lists on every start
   (`c2pa:trust:update`; without network the demo starts anyway) and checks all files
   again, so the example image shows as signed by a signer on the C2PA trust list.
