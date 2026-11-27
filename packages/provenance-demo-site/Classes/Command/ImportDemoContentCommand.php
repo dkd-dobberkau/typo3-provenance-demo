@@ -22,8 +22,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * Creates the demo page tree (a short history of collecting) with content
  * elements, facts and complete provenance records: an author with a public
  * profile and the cited sources. Everything goes through DataHandler, so the
- * provenance hooks run exactly as they do for an editor. Does nothing when
- * pages exist.
+ * provenance hooks run exactly as they do for an editor. When pages exist,
+ * it only corrects the author's profile URL (see correctAuthorProfile()).
  */
 #[AsCommand(
     name: 'provenance-demo:import',
@@ -46,16 +46,19 @@ final class ImportDemoContentCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+        $demo = require ExtensionManagementUtility::extPath('provenance_demo_site')
+            . 'Resources/Private/DemoContent/Collecting.php';
         if ($this->connectionPool->getConnectionForTable('pages')->count('uid', 'pages', ['deleted' => 0]) > 0) {
+            $corrected = $this->correctAuthorProfile($demo['author']);
+            if ($corrected !== null) {
+                $io->writeln(sprintf('Author profile URL corrected to %s', $corrected));
+            }
             $io->note('The page tree exists already. Nothing was imported.');
             return Command::SUCCESS;
         }
 
         Bootstrap::initializeBackendAuthentication();
         $GLOBALS['LANG'] = $this->languageServiceFactory->createFromUserPreferences($GLOBALS['BE_USER']);
-
-        $demo = require ExtensionManagementUtility::extPath('provenance_demo_site')
-            . 'Resources/Private/DemoContent/Collecting.php';
         $authorUid = $this->createAuthor($demo['author']);
         $accessedAt = (int)strtotime($demo['sourcesAccessedAt'] . 'T00:00:00Z');
 
@@ -127,6 +130,41 @@ final class ImportDemoContentCommand extends Command
         ]]]);
 
         return (int)$dataHandler->substNEWwithIDs['NEWauthor'];
+    }
+
+    /**
+     * A container keeps its saved state across images, so an author created
+     * by an older image keeps the profile URL it got then (the public demo
+     * kept the DDEV address). The records read the URL from the account on
+     * every render, so correcting it here is enough; the setup flushes the
+     * caches and renders, and so signs, every page afterwards.
+     *
+     * @param array{username: string, realName: string, profilePath: string} $author
+     * @return string|null the new URL, or null when nothing changed
+     */
+    private function correctAuthorProfile(array $author): ?string
+    {
+        $profileUrl = $this->profileUrl($author['profilePath']);
+        $where = ['username' => $author['username'], 'deleted' => 0];
+        // Without the default restrictions, which would hide the disabled account.
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('be_users');
+        $queryBuilder->getRestrictions()->removeAll();
+        $current = $queryBuilder
+            ->select('external_identity_uri')
+            ->from('be_users')
+            ->where(
+                $queryBuilder->expr()->eq('username', $queryBuilder->createNamedParameter($author['username'])),
+                $queryBuilder->expr()->eq('deleted', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT))
+            )
+            ->executeQuery()
+            ->fetchOne();
+        if ($current === false || $current === $profileUrl) {
+            return null; // no author yet (the import creates it) or already right
+        }
+        $this->connectionPool->getConnectionForTable('be_users')
+            ->update('be_users', ['external_identity_uri' => $profileUrl], $where);
+
+        return $profileUrl;
     }
 
     private function profileUrl(string $path): string

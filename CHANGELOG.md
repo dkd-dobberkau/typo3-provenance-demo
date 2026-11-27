@@ -43,6 +43,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The demo editors may not change their password or add a second factor:
   the login is shared.
 
+### Fixed
+
+- The author's profile URL (the author `@id` in every record) is built from the
+  site base instead of naming `typo3-provenance-demo.ddev.site`, so the public
+  demo no longer publishes the DDEV address. An existing installation, such as
+  the public demo with its saved state, is corrected by `provenance-demo:import`
+  on the next start.
+
 ### Changed
 
 - The site base comes from `DEMO_SITE_URL`; DDEV sets it in `.ddev/config.yaml`.
