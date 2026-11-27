@@ -18,11 +18,13 @@ $wikidata = 'http://www.wikidata.org/entity/';
 
 return [
     // Author of every page: a disabled backend user whose public profile is the
-    // "editorial-team" chapter below. The URL matches the DDEV project name.
+    // "editorial-team" chapter below. The importer prefixes the path with the
+    // base URL of the site "main" (DEMO_SITE_URL), so DDEV and the public demo
+    // each publish their own address.
     'author' => [
         'username' => 'demo-editorial-team',
         'realName' => 'Demo editorial team',
-        'profileUrl' => 'https://typo3-provenance-demo.ddev.site/editorial-team',
+        'profilePath' => 'editorial-team',
     ],
     // Date the cited Wikipedia articles were checked; becomes the access date of every source.
     'sourcesAccessedAt' => '2026-11-13',

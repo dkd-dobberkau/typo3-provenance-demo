@@ -14,6 +14,7 @@ use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
+use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -32,10 +33,12 @@ final class ImportDemoContentCommand extends Command
 {
     /** The site configuration in config/sites/main expects the root page here. */
     private const EXPECTED_ROOT_PAGE = 1;
+    private const SITE_IDENTIFIER = 'main';
 
     public function __construct(
         private readonly ConnectionPool $connectionPool,
         private readonly LanguageServiceFactory $languageServiceFactory,
+        private readonly SiteFinder $siteFinder,
     ) {
         parent::__construct();
     }
@@ -89,7 +92,11 @@ final class ImportDemoContentCommand extends Command
      * it; its real name and profile URL are what the records publish. An
      * account left by an interrupted earlier run is reused.
      *
-     * @param array{username: string, realName: string, profileUrl: string} $author
+     * The profile URL is built from the site's base, so a record never names
+     * another host than the one that serves it (the public demo used to
+     * publish the DDEV address).
+     *
+     * @param array{username: string, realName: string, profilePath: string} $author
      */
     private function createAuthor(array $author): int
     {
@@ -115,11 +122,18 @@ final class ImportDemoContentCommand extends Command
             // Never used: the account is disabled. The prefix satisfies TYPO3's password policy.
             'password' => 'Aa1!' . bin2hex(random_bytes(32)),
             'realName' => $author['realName'],
-            'external_identity_uri' => $author['profileUrl'],
+            'external_identity_uri' => $this->profileUrl($author['profilePath']),
             'disable' => 1,
         ]]]);
 
         return (int)$dataHandler->substNEWwithIDs['NEWauthor'];
+    }
+
+    private function profileUrl(string $path): string
+    {
+        $base = (string)$this->siteFinder->getSiteByIdentifier(self::SITE_IDENTIFIER)->getBase();
+
+        return rtrim($base, '/') . '/' . ltrim($path, '/');
     }
 
     /**
