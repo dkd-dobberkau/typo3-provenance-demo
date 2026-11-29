@@ -358,7 +358,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/dkd-dobberkau/typo3-provenance-facts.git",
-                "reference": "455648dbe002d26b1deaa48cff1983e799c28ee2"
+                "reference": "aacfc83eccd08b8cf3dd31b0fbf67da194bc5df6"
             },
             "require": {
                 "cms-provenance/provenance": "^0.1@dev",
@@ -425,7 +425,7 @@
                 "issues": "https://github.com/dkd-dobberkau/typo3-provenance-facts/issues",
                 "source": "https://github.com/dkd-dobberkau/typo3-provenance-facts"
             },
-            "time": "2026-11-29T12:08:23+00:00"
+            "time": "2026-11-29T12:16:32+00:00"
         },
         {
             "name": "cms-provenance/provenance-signing",
