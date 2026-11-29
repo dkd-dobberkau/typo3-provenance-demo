@@ -253,7 +253,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/dkd-dobberkau/typo3-provenance-audit.git",
-                "reference": "aeb344e6720a5dd01a8b5044601d1fa645855456"
+                "reference": "807b38269aae3f89cb0dbf93774ff5d15038253d"
             },
             "require": {
                 "cms-provenance/provenance": "^0.1@dev",
@@ -318,7 +318,7 @@
                 "issues": "https://github.com/dkd-dobberkau/typo3-provenance-audit/issues",
                 "source": "https://github.com/dkd-dobberkau/typo3-provenance-audit"
             },
-            "time": "2026-11-13T21:17:44+00:00"
+            "time": "2026-11-29T14:31:13+00:00"
         },
         {
             "name": "cms-provenance/provenance-demo-site",
@@ -433,7 +433,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/dkd-dobberkau/typo3-provenance-signing.git",
-                "reference": "ba1bac8d737be2a0d3091c6b87d99ff453c5deee"
+                "reference": "2ebbce1d3a8c3601150d8d72e692c697bf5a01ef"
             },
             "require": {
                 "cms-provenance/provenance": "^0.1@dev",
@@ -500,7 +500,7 @@
                 "issues": "https://github.com/dkd-dobberkau/typo3-provenance-signing/issues",
                 "source": "https://github.com/dkd-dobberkau/typo3-provenance-signing"
             },
-            "time": "2026-11-29T12:04:43+00:00"
+            "time": "2026-11-29T14:30:06+00:00"
         },
         {
             "name": "cms-provenance/provenance-wikidata",
