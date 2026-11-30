@@ -3,3 +3,7 @@
 provenance:
   mx:
     trainingDataPolicy: 'Permitted with attribution.'
+  # REGINALD publisher manifest at /.well-known/mx-cogs.json
+  reginald:
+    namespace: cms-provenance-demo
+    publisherName: 'Content Provenance Demo'

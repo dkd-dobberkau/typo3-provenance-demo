@@ -17,6 +17,7 @@ dependencies:
   - cms-provenance/provenance
   - cms-provenance/provenance-facts
   - cms-provenance/provenance-mx
+  - cms-provenance/provenance-reginald
   - b13/ai-bots-love-markdown
   - dkd/copy-page-markdown
   - cms-provenance/provenance-demo-site

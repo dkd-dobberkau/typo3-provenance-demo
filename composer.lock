@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9ea925c04a6c298398bc99d1f577a716",
+    "content-hash": "a96d530697859fab08306bc3db097217",
     "packages": [
         {
             "name": "b13/ai-bots-love-markdown",
@@ -426,6 +426,81 @@
                 "source": "https://github.com/dkd-dobberkau/typo3-provenance-facts"
             },
             "time": "2026-11-29T12:16:32+00:00"
+        },
+        {
+            "name": "cms-provenance/provenance-reginald",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dkd-dobberkau/typo3-provenance-reginald.git",
+                "reference": "a5c15ad568f1b5039d16946397547c5c9290a0d1"
+            },
+            "require": {
+                "cms-provenance/provenance": "^0.1@dev",
+                "php": "^8.2",
+                "typo3/cms-core": "^14.0",
+                "typo3/cms-frontend": "^14.0"
+            },
+            "require-dev": {
+                "typo3/cms-fluid": "^14.0",
+                "typo3/cms-seo": "^14.0",
+                "typo3/testing-framework": "^9.7"
+            },
+            "default-branch": true,
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "provenance_reginald",
+                    "version": "0.0.0",
+                    "Package": {
+                        "providesPackages": []
+                    },
+                    "web-dir": ".Build/public"
+                },
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "CmsProvenance\\ProvenanceReginald\\": "Classes/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "CmsProvenance\\ProvenanceReginald\\Tests\\": "Tests/"
+                }
+            },
+            "scripts": {
+                "test:unit": [
+                    "phpunit -c Build/phpunit/UnitTests.xml"
+                ],
+                "test:functional": [
+                    "phpunit -c Build/phpunit/FunctionalTests.xml"
+                ],
+                "test": [
+                    "@test:unit",
+                    "@test:functional"
+                ]
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Publish pages with a Content Provenance record as a REGINALD publisher manifest at /.well-known/mx-cogs.json and register the site with the registry.",
+            "homepage": "https://cms-provenance.org",
+            "keywords": [
+                "TYPO3",
+                "content-provenance",
+                "extension",
+                "mx",
+                "provenance",
+                "reginald"
+            ],
+            "support": {
+                "issues": "https://github.com/dkd-dobberkau/typo3-provenance-reginald/issues",
+                "source": "https://github.com/dkd-dobberkau/typo3-provenance-reginald"
+            },
+            "time": "2026-11-30T10:46:04+00:00"
         },
         {
             "name": "cms-provenance/provenance-signing",
@@ -7745,6 +7820,7 @@
         "cms-provenance/provenance-audit": 20,
         "cms-provenance/provenance-demo-site": 20,
         "cms-provenance/provenance-facts": 20,
+        "cms-provenance/provenance-reginald": 20,
         "cms-provenance/provenance-signing": 20,
         "cms-provenance/provenance-wikidata": 20,
         "dkd-dobberkau/copy-page-markdown": 20
